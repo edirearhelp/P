@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Downloader & Player - Red Theme</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #8B0000;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Privacy Policy Page */
+        #privacy-page {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        #privacy-page h1 {
+            color: #8B0000;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 32px;
+            border-bottom: 3px solid #8B0000;
+            padding-bottom: 15px;
+        }
+
+        .privacy-content {
+            color: #333;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .privacy-content h2 {
+            color: #8B0000;
+            margin: 20px 0 10px;
+        }
+
+        .privacy-content p {
+            margin-bottom: 15px;
+        }
+
+        .agree-btn {
+            background: #8B0000;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            transition: all 0.3s;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .agree-btn:hover {
+            background: #660000;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(139,0,0,0.4);
+        }
+
+        /* Main App Page */
+        #main-page {
+            display: none;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            color: #8B0000;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .timer-container {
+            background: white;
+            color: #8B0000;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .timer {
+            font-size: 48px;
+            color: #8B0000;
+            background: #ffe6e6;
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 50px;
+            margin-left: 15px;
+        }
+
+        .iframe-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .iframe-container {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+        }
+
+        .iframe-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .skip-btn-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .skip-btn {
+            background: white;
+            color: #8B0000;
+            border: none;
+            padding: 15px 50px;
+            font-size: 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: none;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .skip-btn:hover {
+            background: #ffe6e6;
+            transform: scale(1.1);
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .iframe-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            #privacy-page {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Privacy Policy Page -->
+    <div id="privacy-page">
+        <h1>📥 Video Downloader & Player</h1>
+        <div class="privacy-content">
+            <h2>Privacy Policy</h2>
+            <p>Last updated: January 2024</p>
+            
+            <h2>1. Introduction</h2>
+            <p>Welcome to Video Downloader & Player. We respect your privacy and are committed to protecting your personal data. This privacy policy informs you about how we handle your information when you use our application.</p>
+            
+            <h2>2. Data Collection</h2>
+            <p>We do not collect any personal data from our users. The app is designed to function without requiring any personal information. However, third-party services integrated into our app (such as advertisement iframes) may collect data according to their own privacy policies.</p>
+            
+            <h2>3. Advertisements</h2>
+            <p>Our app displays advertisements through iframe embeds. These third-party ad providers may use cookies, web beacons, and similar technologies to collect or receive information from your device and use that information to provide measurements and target ads.</p>
+            
+            <h2>4. Third-Party Links</h2>
+            <p>Our app contains links to third-party websites including ytb.rip and various ad networks. We have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.</p>
+            
+            <h2>5. Children's Privacy</h2>
+            <p>Our app is not intended for use by children under the age of 13. We do not knowingly collect personally identifiable information from children under 13.</p>
+            
+            <h2>6. Changes to This Privacy Policy</h2>
+            <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page with an updated effective date.</p>
+            
+            <h2>7. Contact Us</h2>
+            <p>If you have any questions about this Privacy Policy, please contact us through our support channels.</p>
+            
+            <p style="font-weight: bold; margin-top: 20px;">By clicking "AGREE & CONTINUE", you acknowledge that you have read and understood this privacy policy and agree to proceed to the application.</p>
+        </div>
+        <button class="agree-btn" onclick="showMainPage()">AGREE & CONTINUE</button>
+    </div>
+
+    <!-- Main App Page -->
+    <div id="main-page">
+        <div class="header">
+            <h1>🎬 Video Downloader & Player</h1>
+            <p>Watch ads for 10 seconds to continue to video downloader</p>
+        </div>
+
+        <div class="timer-container">
+            ⏱️ Time remaining: <span class="timer" id="timer">10</span> seconds
+        </div>
+
+        <div class="iframe-grid" id="iframeGrid"></div>
+
+        <div class="skip-btn-container">
+            <button class="skip-btn" id="skipBtn" onclick="redirectToDownloader()">⏭️ SKIP TO DOWNLOADER</button>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 Video Downloader & Player - All rights reserved</p>
+        </div>
+    </div>
+
+    <script>
+        // Array of links
+        const links = [
+            "https://forbesresistread.com/jwg5akddzz?key=fffa789b3b436ad670844d4afb3941e2",
+            "https://forbesresistread.com/qakev3mnga?key=29056235110e1d66c9ff1f7bb162f53d",
+            "https://forbesresistread.com/r4phkvfdje?key=d54e22d27a644a1d8ced7c50a7b02f20",
+            "https://forbesresistread.com/b88v9hp2f?key=5b55e3d552bc6fcaa4f417d044f37ad2",
+            "https://forbesresistread.com/sdtu5bq0a8?key=fd65d4e702f87cefdd0878f501668b8f",
+            "https://forbesresistread.com/k1pxrzvj?key=fb0edb035d413076acd6a6843698b2fb",
+            "https://forbesresistread.com/ttfzpfyqc?key=4512127d024e4b52d3420f4aa8dc9422",
+            "https://forbesresistread.com/d0z5f48hg?key=40df79f31baf1fb5e3ca060f24188d88",
+            "https://forbesresistread.com/i3x1hzpp?key=0a07adc0d96e21d2f544ae7171a10c91",
+            "https://forbesresistread.com/tju3nhjmkx?key=fbd3c297c44a904a5a9e12b3644054de"
+        ];
+
+        let timerInterval;
+        let timeLeft = 10;
+
+        // Function to show main page and initialize iframes
+        function showMainPage() {
+            document.getElementById('privacy-page').style.display = 'none';
+            document.getElementById('main-page').style.display = 'block';
+            
+            // Create iframes
+            createIframes();
+            
+            // Start timer
+            startTimer();
+        }
+
+        // Function to create all iframes
+        function createIframes() {
+            const grid = document.getElementById('iframeGrid');
+            grid.innerHTML = ''; // Clear existing content
+
+            links.forEach((link, index) => {
+                const container = document.createElement('div');
+                container.className = 'iframe-container';
+                
+                const iframe = document.createElement('iframe');
+                iframe.src = link;
+                iframe.title = `Ad Frame ${index + 1}`;
+                iframe.sandbox = 'allow-same-origin allow-scripts allow-popups allow-forms';
+                iframe.loading = 'lazy';
+                
+                // Error handling for iframe
+                iframe.onerror = function() {
+                    console.log(`Iframe ${index + 1} failed to load`);
+                };
+                
+                container.appendChild(iframe);
+                grid.appendChild(container);
+            });
+        }
+
+        // Function to start the countdown timer
+        function startTimer() {
+            const timerElement = document.getElementById('timer');
+            const skipBtn = document.getElementById('skipBtn');
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerElement.textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerElement.textContent = '0';
+                    timerElement.style.color = '#660000';
+                    skipBtn.style.display = 'inline-block';
+                }
+            }, 1000);
+        }
+
+        // Function to redirect to ytb.rip
+        function redirectToDownloader() {
+            window.location.href = 'https://ytb.rip';
+        }
+
+        // Add error handling for iframe loading
+        window.addEventListener('load', function() {
+            // Preload links (optional - can help with iframe loading)
+            links.forEach(link => {
+                const preloadLink = document.createElement('link');
+                preloadLink.rel = 'preconnect';
+                preloadLink.href = new URL(link).origin;
+                document.head.appendChild(preloadLink);
+            });
+        });
+
+        // Clean up timer when leaving page
+        window.addEventListener('beforeunload', function() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+        });
+
+        // Optional: Add keyboard shortcut to skip (for testing)
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 's' || e.key === 'S') {
+                if (timeLeft <= 0 || confirm('Skip ad verification?')) {
+                    redirectToDownloader();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
